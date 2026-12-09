@@ -43,7 +43,9 @@ body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #e6f2ef 0%, #a9d4e1 45%, #3f86a8 85%, #12425f 100%);
+  /* Hintergrundbild (ChatGPT, ruhig, Mitte frei) – darunter der Verlauf als Ersatz, falls das Bild fehlt */
+  background: url('../img/hintergrund-quer.jpg') center bottom / cover no-repeat,
+    linear-gradient(180deg, #e6f2ef 0%, #a9d4e1 45%, #3f86a8 85%, #12425f 100%);
   background-color: #a9d4e1;
   touch-action: manipulation;          /* kein Doppeltipp-Zoom */
   -webkit-user-select: none;
@@ -52,6 +54,13 @@ body {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (orientation: portrait) {
+  body {
+    background-image: url('../img/hintergrund-hoch.jpg'),
+      linear-gradient(180deg, #e6f2ef 0%, #a9d4e1 45%, #3f86a8 85%, #12425f 100%);
+  }
 }
 
 img { -webkit-user-drag: none; }
@@ -133,6 +142,69 @@ main { flex: 1; min-height: 0; display: flex; }
   color: var(--navy);
   text-underline-offset: 4px;
 }
+
+.start-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+button.link-btn { font: inherit; font-size: 20px; background: none; border: 0; padding: 8px 4px; text-decoration: underline; cursor: pointer; }
+.start-links .link-btn { background: var(--panel); border-radius: 999px; padding: 8px 16px; }
+
+/* ---------- Für Eltern & Lehrkräfte (scrollbar, Text markierbar) ---------- */
+.screen-info { display: flex; justify-content: center; padding: 8px 16px 16px; min-height: 0; }
+.info-scroll {
+  width: min(100%, 760px);
+  max-height: 100%;
+  align-self: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.info {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  padding: 24px 28px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.info h1 { margin: 0 0 8px; font-size: 30px; }
+.info h2 { margin: 22px 0 6px; font-size: 22px; }
+.info p, .info ul { margin: 0; }
+.info li { margin: 4px 0; }
+.info-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 24px !important; }
+.info a, .doc a { color: #1d5a80; font-weight: 700; }
+
+/* ---------- Eigenständige Textseiten (Datenschutz, Impressum): normal scrollbar ---------- */
+body.doc-page {
+  position: static;
+  display: block;
+  overflow: auto;
+  height: auto;
+  min-height: 100%;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  background-attachment: fixed;
+}
+html:has(body.doc-page) { overflow: auto; height: auto; }
+.doc {
+  display: block;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 28px 32px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.doc-brand { margin: 0; font-weight: 700; color: #1d5a80; }
+.doc h1 { margin: 4px 0 4px; font-size: 32px; }
+.doc h2 { margin: 26px 0 6px; font-size: 22px; }
+.doc-meta { margin-top: 0; color: #133c5a; }
+.doc-kids { background: #f3efe3; border-radius: 18px; padding: 4px 20px 12px; margin-top: 16px; }
+.doc hr { border: 0; border-top: 2px solid rgba(11, 49, 85, 0.15); margin: 32px 0; }
+.doc-links { margin-top: 32px; }
 
 /* ---------- Spiel ---------- */
 .screen-spiel { padding: 0 16px 12px; gap: 10px; }

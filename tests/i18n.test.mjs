@@ -31,12 +31,12 @@ test('Kein Speichern: weder localStorage, sessionStorage, indexedDB noch Cookies
   }
 });
 
-test('Keine externen Anfragen: keine http(s)-Adressen außer dem Lernlagune-Link', () => {
+test('Keine externen Anfragen: nur Links zur Lernlagune und zum eigenen GitHub-Repo', () => {
   const html = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
   for (const f of html) {
     const s = readFileSync(new URL(f, ROOT), 'utf8');
     for (const [url] of s.matchAll(/(?:src|href)="(https?:[^"]+)"/g)) {
-      assert.match(url, /^href="https:\/\/lernlagune\.de\//, `${f}: ${url}`);
+      assert.match(url, /^href="https:\/\/(lernlagune\.de\/|github\.com\/Setsna\/fischtrio\/)/, `${f}: ${url}`);
     }
   }
   const css = readFileSync(new URL('css/app.css', ROOT), 'utf8');

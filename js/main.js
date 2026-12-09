@@ -16,6 +16,7 @@ const screens = {
   intro: document.getElementById('screen-intro'),
   spiel: document.getElementById('screen-spiel'),
   duell: document.getElementById('screen-duell'),
+  info: document.getElementById('screen-info'),
 };
 const homeBtn = document.querySelector('[data-action="home"]');
 const titel = document.getElementById('titel');
@@ -32,7 +33,7 @@ function zeige(name) {
 }
 
 function setzeTitel() {
-  titel.textContent = aktuell === 'start' ? t('app.name') : t('spiel.titel', { stufe: t(`stufe.${stufe}`) });
+  titel.textContent = aktuell === 'start' || aktuell === 'info' ? t('app.name') : t('spiel.titel', { stufe: t(`stufe.${stufe}`) });
   // Vor-Bildschirm: Stufe und ihre Merkmale
   screens.vor.querySelector('.vor-titel').textContent = t(`stufe.${stufe}`);
   screens.vor.querySelector('.vor-merkmale').replaceChildren(...MERKMALE.slice(0, STUFEN[stufe].k).map((m) => {
@@ -77,6 +78,10 @@ screens.vor.querySelector('[data-action="ueben"]').addEventListener('click', () 
 });
 
 document.querySelector('[data-action="lang"]').addEventListener('click', toggleLang);
+document.querySelector('[data-action="info"]').addEventListener('click', () => {
+  screens.info.querySelector('.info-scroll').scrollTop = 0;
+  zeige('info');
+});
 onLangChange(setzeTitel);
 
 homeBtn.addEventListener('click', async () => {

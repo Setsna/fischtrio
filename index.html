@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0e2f45">
+  <link rel="icon" type="image/png" href="img/fisch-rot.png">
+  <link rel="apple-touch-icon" href="img/fisch-rot.png">
   <meta name="format-detection" content="telephone=no">
   <title>Fischtrio</title>
   <link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -62,8 +64,38 @@
         </button>
       </div>
       <nav class="start-links">
+        <button type="button" class="link-btn" data-action="info" data-i18n="start.info">Für Eltern &amp; Lehrkräfte</button>
         <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
       </nav>
+    </section>
+
+    <!-- Für Eltern & Lehrkräfte -->
+    <section id="screen-info" class="screen screen-info" hidden>
+      <div class="info-scroll scroll-y">
+        <article class="info">
+          <h1 data-i18n="info.title">Für Eltern &amp; Lehrkräfte</h1>
+          <h2 data-i18n="info.whatTitle"></h2>
+          <p data-i18n="info.what"></p>
+          <h2 data-i18n="info.learnTitle"></h2>
+          <p data-i18n="info.learn"></p>
+          <h2 data-i18n="info.tipsTitle"></h2>
+          <p data-i18n="info.tips"></p>
+          <h2 data-i18n="info.privacyTitle"></h2>
+          <p data-i18n="info.privacy"></p>
+          <h2 data-i18n="info.sourcesTitle"></h2>
+          <ul>
+            <li data-i18n="info.src.images"></li>
+            <li data-i18n="info.src.font"></li>
+            <li data-i18n="info.src.own"></li>
+          </ul>
+          <p class="info-links">
+            <a href="datenschutz.html" data-i18n="info.link.privacy">Datenschutzerklärung</a>
+            <a href="impressum.html" data-i18n="info.link.imprint">Impressum</a>
+            <a href="https://github.com/Setsna/fischtrio/blob/main/LICENSES.md" target="_blank" rel="noopener" data-i18n="info.link.licenses">Alle Lizenzen</a>
+            <a href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
+          </p>
+        </article>
+      </div>
     </section>
 
     <!-- Vor dem Spiel: Merkmale der Stufe, üben oder spielen -->
