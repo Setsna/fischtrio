@@ -182,6 +182,83 @@ main { flex: 1; min-height: 0; display: flex; }
 .zaehler-stapel { font-weight: 400; }
 .spielleiste-knoepfe { display: flex; gap: 10px; }
 
+.btn-gross { font-size: 24px; min-height: 64px; padding: 0 28px; }
+
+/* ---------- Vor dem Spiel ---------- */
+.screen-vor { align-items: center; justify-content: center; padding: 16px 24px 24px; }
+.vor-karte {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  max-width: 640px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.vor-titel { margin: 0; font-size: 34px; }
+.vor-merkmale-titel, .vor-regel { margin: 0; font-size: 22px; }
+.vor-merkmale { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.vor-merkmale li { font-size: 22px; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--navy); background: var(--weiss); }
+.vor-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 6px; }
+
+/* ---------- Einführung ---------- */
+.screen-intro { padding: 4px 16px 14px; gap: 10px; align-items: center; }
+.intro-kopf { text-align: center; }
+.intro-schritt { margin: 0; font-size: 18px; }
+.intro-titel { margin: 0; font-size: 30px; }
+.intro-aufgabe { margin: 2px 0 0; font-size: 20px; }
+.intro-buehne {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 14px;
+}
+.intro-reihe { display: flex; align-items: center; justify-content: center; gap: var(--gap); }
+.intro-reihe .karte { width: var(--karte, 160px); flex: none; }
+.intro-optionen { margin-top: 28px; padding: 14px 18px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.35); }
+.intro-zeichen { font-size: 44px; font-weight: 700; width: 40px; text-align: center; }
+.karte.fragezeichen {
+  background: rgba(255, 255, 255, 0.5);
+  border-style: dashed;
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-frage-box {
+  width: 100%;
+  max-width: 900px;
+  min-height: 150px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+.intro-frage { margin: 0; font-size: 22px; font-weight: 700; }
+.intro-frage:empty, .intro-rm:empty { display: none; }
+.intro-antworten { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.intro-antworten .btn { background: var(--weiss); border-color: var(--navy); }
+.intro-antworten .btn.falsch { background: #fde7e5; border-color: #b3261e; }
+.intro-antworten .btn.richtig { background: #e3f4ea; border-color: #1f7a4d; }
+.intro-rm { margin: 0; font-size: 20px; }
+.intro-merkmale { justify-content: center; }
+.intro-leiste { min-height: 64px; display: flex; justify-content: center; }
+
 /* ---------- Overlays ---------- */
 .overlay {
   position: fixed;

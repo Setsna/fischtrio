@@ -20,6 +20,8 @@
   <link rel="modulepreload" href="js/karte.js?v=1">
   <link rel="modulepreload" href="js/layout.js?v=1">
   <link rel="modulepreload" href="js/dialog.js?v=1">
+  <link rel="modulepreload" href="js/intro.js?v=1">
+  <link rel="modulepreload" href="js/einfuehrung.js?v=1">
   <script type="module" src="js/main.js?v=1"></script>
 </head>
 <body data-screen="start">
@@ -61,6 +63,39 @@
       <nav class="start-links">
         <a class="link-btn" href="https://lernlagune.de/" data-i18n="link.lernlagune">Zur Lernlagune</a>
       </nav>
+    </section>
+
+    <!-- Vor dem Spiel: Merkmale der Stufe, üben oder spielen -->
+    <section id="screen-vor" class="screen screen-vor" hidden>
+      <div class="vor-karte">
+        <h1 class="vor-titel"></h1>
+        <p class="vor-merkmale-titel" data-i18n="vor.merkmale">Darauf achtest du:</p>
+        <ul class="vor-merkmale"></ul>
+        <p class="vor-regel" data-i18n="vor.regel"></p>
+        <div class="vor-knoepfe">
+          <button type="button" class="btn btn-ghost btn-gross" data-action="ueben"><span data-i18n="btn.ueben">So geht’s – üben</span></button>
+          <button type="button" class="btn btn-primary btn-gross" data-action="los"><span data-i18n="btn.los">Los geht’s!</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Einführung A–C -->
+    <section id="screen-intro" class="screen screen-intro" hidden>
+      <div class="intro-kopf">
+        <p class="intro-schritt"></p>
+        <h1 class="intro-titel"></h1>
+        <p class="intro-aufgabe"></p>
+      </div>
+      <div class="intro-buehne"></div>
+      <div class="intro-frage-box" aria-live="polite">
+        <p class="intro-frage"></p>
+        <div class="intro-antworten"></div>
+        <p class="intro-rm"></p>
+        <ul class="rm-merkmale intro-merkmale"></ul>
+      </div>
+      <div class="intro-leiste">
+        <button type="button" class="btn btn-primary btn-gross" data-action="weiter" hidden><span data-i18n="btn.weiter">Weiter</span></button>
+      </div>
     </section>
 
     <!-- Spiel (Ruhe-Modus) -->
