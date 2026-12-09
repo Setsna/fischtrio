@@ -89,30 +89,121 @@ img { -webkit-user-drag: none; }
   border-color: rgba(11, 49, 85, 0.25);
 }
 
-.screen {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+.icon { width: 22px; height: 22px; }
+.btn-primary { background: var(--navy); color: var(--weiss); }
+.btn:focus-visible, .tile:focus-visible, .karte:focus-visible { outline: 4px solid #ffb703; outline-offset: 3px; }
+
+main { flex: 1; min-height: 0; display: flex; }
+.screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* ---------- Start ---------- */
+.screen-start {
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 24px;
+  gap: 18px;
+  padding: 16px 24px 24px;
   text-align: center;
 }
-
-.tagline { margin: 0; font-size: 32px; }
-.hinweis {
-  margin: 0;
-  font-size: 22px;
-  background: var(--panel);
-  padding: 16px 24px;
+.start-tiere { display: flex; gap: 8px; }
+.start-tiere img { width: 96px; height: 96px; }
+.tagline { margin: 0; font-size: 32px; line-height: 1.2; }
+.start-waehle { margin: 0; font-size: 22px; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.tile {
+  font: inherit;
+  color: var(--navy);
+  width: 230px;
+  min-height: 120px;
+  padding: 16px;
   border-radius: var(--radius);
+  border: 3px solid var(--navy);
+  background: var(--weiss);
+  box-shadow: 0 4px 0 rgba(11, 49, 85, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
 }
+.tile-title { font-size: 28px; font-weight: 700; }
+.tile-sub { font-size: 18px; }
+.start-links { margin-top: 8px; }
 .link-btn {
   font-size: 20px;
-  color: var(--weiss);
+  color: var(--navy);
   text-underline-offset: 4px;
 }
+
+/* ---------- Spiel ---------- */
+.screen-spiel { padding: 0 16px 12px; gap: 10px; }
+.tisch-platz { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding-top: 14px; }
+.tisch {
+  display: grid;
+  grid-template-columns: repeat(var(--spalten, 3), var(--karte, 120px));
+  gap: var(--gap);
+  touch-action: manipulation;
+}
+.tisch .karte { width: var(--karte, 120px); }
+
+.rueckmeldung {
+  min-height: 104px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.rm-text { margin: 0; font-size: 20px; font-weight: 700; }
+.rm-merkmale { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rm-merkmale li {
+  font-size: 18px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(11, 49, 85, 0.3);
+  background: var(--weiss);
+}
+.rm-merkmale li.ok { border-color: #1f7a4d; background: #e3f4ea; }
+.rm-merkmale li.nein { border-color: #b3261e; background: #fde7e5; }
+.rm-merkmale .zeichen { font-weight: 700; margin-left: 4px; }
+
+.spielleiste { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.zaehler {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  gap: 16px;
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+.zaehler-stapel { font-weight: 400; }
+.spielleiste-knoepfe { display: flex; gap: 10px; }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 47, 69, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+.dialog {
+  background: var(--weiss);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  max-width: 520px;
+  text-align: center;
+  font-size: 22px;
+}
+.dialog h2 { margin: 0 0 8px; font-size: 32px; }
+.dialog p { margin: 0 0 20px; }
+.dialog-knoepfe { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- Karten ----------
    Quadratisch, Größe kommt vom Raster (Breite), Höhe über aspect-ratio.
@@ -135,7 +226,6 @@ img { -webkit-user-drag: none; }
   background: var(--hg-weiss);
   box-shadow: 0 3px 0 rgba(11, 49, 85, 0.35);
   cursor: pointer;
-  overflow: hidden;
   font: inherit;
 }
 .karte.hg-sand { background: var(--hg-sand); }
@@ -155,3 +245,41 @@ img { -webkit-user-drag: none; }
 .karte.n3 .t1 { left: 27%; top: 29%; }
 .karte.n3 .t2 { left: 73%; top: 29%; }
 .karte.n3 .t3 { left: 50%; top: 71%; }
+
+/* Zustände im Spiel */
+.karte { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.karte.gewaehlt {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--navy), 0 10px 0 rgba(11, 49, 85, 0.35);
+}
+/* Häkchen oben rechts: Auswahl auch ohne Farbe erkennbar */
+.karte.gewaehlt::after {
+  content: '✓';
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--weiss);
+  border: 3px solid var(--weiss);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+.karte.tipp { outline: 5px dashed var(--navy); outline-offset: 5px; animation: tipp 1.2s ease-in-out infinite; }
+.karte.richtig { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px #1f7a4d; transform: scale(1.05); }
+.karte.falsch { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px #b3261e; animation: wackeln 0.4s ease; }
+.karte.richtig::after { content: '✓'; background: #1f7a4d; }
+.karte.falsch::after { content: '✗'; background: #b3261e; }
+.karte.neu { animation: einblenden 0.35s ease; }
+/* nach einem Fehlversuch: die drei Karten bleiben gestrichelt markiert, bis wieder getippt wird */
+.karte.war-falsch { outline: 4px dashed #b3261e; outline-offset: 4px; }
+@keyframes tipp { 50% { transform: scale(1.04); } }
+@keyframes wackeln { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes einblenden { from { opacity: 0; transform: scale(0.85); } }
+@media (prefers-reduced-motion: reduce) {
+  .karte, .karte.tipp, .karte.falsch, .karte.neu { animation: none; transition: none; }
+}
