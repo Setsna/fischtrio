@@ -113,3 +113,45 @@ img { -webkit-user-drag: none; }
   color: var(--weiss);
   text-underline-offset: 4px;
 }
+
+/* ---------- Karten ----------
+   Quadratisch, Größe kommt vom Raster (Breite), Höhe über aspect-ratio.
+   Anordnung wie Würfelaugen: 1 = Mitte, 2 = nebeneinander, 3 = zwei oben, eins unten.
+   Hintergrund (Merkmal 4, nur Stufe 3): weiß / sand / türkis – geprüft mit tools/farben_pruefen.py */
+:root {
+  --hg-weiss: #ffffff;
+  --hg-sand: #f5d78e;
+  --hg-tuerkis: #6bb8d0;
+  --karte-rand: #0b3155;
+}
+
+.karte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid var(--karte-rand);
+  border-radius: 14%;
+  background: var(--hg-weiss);
+  box-shadow: 0 3px 0 rgba(11, 49, 85, 0.35);
+  cursor: pointer;
+  overflow: hidden;
+  font: inherit;
+}
+.karte.hg-sand { background: var(--hg-sand); }
+.karte.hg-tuerkis { background: var(--hg-tuerkis); }
+
+.karte .tier {
+  position: absolute;
+  width: 46%;   /* immer gleich groß: Größe ist KEIN Merkmal */
+  height: 46%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.karte.n1 .t1 { left: 50%; top: 50%; }
+.karte.n2 .t1 { left: 27%; top: 50%; }
+.karte.n2 .t2 { left: 73%; top: 50%; }
+.karte.n3 .t1 { left: 27%; top: 29%; }
+.karte.n3 .t2 { left: 73%; top: 29%; }
+.karte.n3 .t3 { left: 50%; top: 71%; }

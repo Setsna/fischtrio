@@ -10,6 +10,11 @@ const TEXTS = {
     'btn.lang': 'English',
     'btn.lang.aria': 'Switch to English',
     'link.lernlagune': 'Zur Lernlagune',
+    'tier.fisch.1': 'Fisch', 'tier.fisch.n': 'Fische',
+    'tier.seestern.1': 'Seestern', 'tier.seestern.n': 'Seesterne',
+    'tier.qualle.1': 'Qualle', 'tier.qualle.n': 'Quallen',
+    'farbe.rot': 'rot', 'farbe.gelb': 'gelb', 'farbe.blau': 'blau',
+    'hg.weiss': 'weißer Grund', 'hg.sand': 'Sandgrund', 'hg.tuerkis': 'türkisfarbener Grund',
   },
   en: {
     'app.name': 'Fischtrio',
@@ -18,6 +23,11 @@ const TEXTS = {
     'btn.lang': 'Deutsch',
     'btn.lang.aria': 'Auf Deutsch umschalten',
     'link.lernlagune': 'To Lernlagune',
+    'tier.fisch.1': 'fish', 'tier.fisch.n': 'fish',
+    'tier.seestern.1': 'starfish', 'tier.seestern.n': 'starfish',
+    'tier.qualle.1': 'jellyfish', 'tier.qualle.n': 'jellyfish',
+    'farbe.rot': 'red', 'farbe.gelb': 'yellow', 'farbe.blau': 'blue',
+    'hg.weiss': 'white background', 'hg.sand': 'sand background', 'hg.tuerkis': 'turquoise background',
   },
 };
 
@@ -52,6 +62,20 @@ export function t(key, params = {}) {
     s = key;
   }
   return s.replace(/\{(\w+)\}/g, (_, k) => (k in params ? params[k] : `{${k}}`));
+}
+
+// Grammatisches Geschlecht im Deutschen (für „roter Fisch“ / „rote Qualle“)
+const DE_WEIBLICH = new Set(['qualle']);
+
+/** Vorlesetext einer Karte, z. B. „2 rote Quallen, Sandgrund“ / „2 red jellyfish, sand background“.
+ *  b = beschreibe(karte) aus karte.js */
+export function karteLabel(b) {
+  const n = b.anzahl;
+  const tier = t(`tier.${b.tier}.${n === 1 ? '1' : 'n'}`);
+  let farbe = t(`farbe.${b.farbe}`);
+  if (lang === 'de') farbe += n > 1 || DE_WEIBLICH.has(b.tier) ? 'e' : 'er';
+  const text = `${n} ${farbe} ${tier}`;
+  return b.hintergrund ? `${text}, ${t(`hg.${b.hintergrund}`)}` : text;
 }
 
 /** Alle Elemente mit data-i18n / data-i18n-aria neu beschriften */

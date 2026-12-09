@@ -42,3 +42,12 @@ test('Keine externen Anfragen: keine http(s)-Adressen außer dem Lernlagune-Link
   const css = readFileSync(new URL('css/app.css', ROOT), 'utf8');
   assert.doesNotMatch(css, /url\(\s*['"]?https?:/);
 });
+
+test('Vorlesetext der Karten: deutsche Endungen stimmen', async () => {
+  const { karteLabel } = await import('../js/i18n.js?v=1');
+  assert.equal(karteLabel({ tier: 'fisch', farbe: 'rot', anzahl: 1, hintergrund: null }), '1 roter Fisch');
+  assert.equal(karteLabel({ tier: 'fisch', farbe: 'blau', anzahl: 3, hintergrund: null }), '3 blaue Fische');
+  assert.equal(karteLabel({ tier: 'qualle', farbe: 'gelb', anzahl: 1, hintergrund: 'sand' }), '1 gelbe Qualle, Sandgrund');
+  assert.equal(karteLabel({ tier: 'seestern', farbe: 'gelb', anzahl: 2, hintergrund: 'tuerkis' }), '2 gelbe Seesterne, türkisfarbener Grund');
+  assert.equal(karteLabel({ tier: 'seestern', farbe: 'rot', anzahl: 1, hintergrund: 'weiss' }), '1 roter Seestern, weißer Grund');
+});
