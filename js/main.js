@@ -5,6 +5,7 @@ import { frage } from './dialog.js?v=1';
 import { Einfuehrung } from './intro.js?v=1';
 import { STUFEN } from './partie.js?v=1';
 import { MERKMALE } from './trio.js?v=1';
+import { DuellModus } from './duell.js?v=1';
 
 initLang();
 applyStatic();
@@ -14,6 +15,7 @@ const screens = {
   vor: document.getElementById('screen-vor'),
   intro: document.getElementById('screen-intro'),
   spiel: document.getElementById('screen-spiel'),
+  duell: document.getElementById('screen-duell'),
 };
 const homeBtn = document.querySelector('[data-action="home"]');
 const titel = document.getElementById('titel');
@@ -63,6 +65,12 @@ document.querySelectorAll('[data-stufe]').forEach((b) =>
     zeige('vor');
   }));
 screens.vor.querySelector('[data-action="los"]').addEventListener('click', () => starte(stufe));
+
+const duell = new DuellModus(screens.duell, { onBeenden: () => zeige('start'), frage });
+screens.vor.querySelector('[data-action="duell"]').addEventListener('click', () => {
+  zeige('duell');
+  duell.start(stufe);
+});
 screens.vor.querySelector('[data-action="ueben"]').addEventListener('click', () => {
   zeige('intro');
   intro.start(stufe);

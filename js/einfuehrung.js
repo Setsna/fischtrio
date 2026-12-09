@@ -30,8 +30,10 @@ export function beispielKeinTrio(k, rnd = Math.random) {
     const m = Math.floor(rnd() * k);
     const j = Math.floor(rnd() * 3);
     const andere = karten.filter((_, i) => i !== j);
-    // neuer Wert: gleich einem der beiden anderen, aber nicht der bisherige → genau „zwei gleich“
-    const kandidaten = [0, 1, 2].filter((v) => v !== karten[j][m] && andere.some((x) => x[m] === v));
+    // Merkmal war „alle gleich“: irgendein anderer Wert → zwei gleich, eins anders.
+    // Merkmal war „alle verschieden“: Wert einer der anderen Karten übernehmen → zwei gleich, eins anders.
+    const kandidaten = [0, 1, 2].filter((v) => v !== karten[j][m]
+      && (andere.every((x) => x[m] === karten[j][m]) || andere.some((x) => x[m] === v)));
     karten[j][m] = kandidaten[Math.floor(rnd() * kandidaten.length)];
     if (new Set(karten.map(schluessel)).size === 3) return karten; // keine doppelte Karte
   }

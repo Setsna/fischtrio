@@ -259,6 +259,72 @@ main { flex: 1; min-height: 0; display: flex; }
 .intro-merkmale { justify-content: center; }
 .intro-leiste { min-height: 64px; display: flex; justify-content: center; }
 
+/* ---------- Duell (Tischmodus) ----------
+   Oben sitzt ein Kind gegenüber: seine Leiste und seine Ende-Meldung sind um 180° gedreht.
+   Die Karten tragen keinen Text und sind von beiden Seiten lesbar. */
+body[data-screen="duell"] .topbar { display: none; }
+.screen-duell { padding: 8px 12px; gap: 8px; position: relative; }
+.duell-leiste {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  min-height: 96px;
+}
+.duell-leiste.oben { transform: rotate(180deg); }
+.duell-leiste.dran { box-shadow: 0 0 0 4px var(--navy); }
+.trio-knopf {
+  font-size: 28px;
+  font-weight: 700;
+  min-height: 76px;
+  min-width: 150px;
+  background: #ffb703;
+  border: 3px solid var(--navy);
+  box-shadow: 0 4px 0 var(--navy);
+}
+.trio-knopf:disabled { background: #d9dee3; color: #4a5a68; box-shadow: none; cursor: default; }
+.duell-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.duell-punkte { margin: 0; font-size: 22px; font-weight: 700; }
+.duell-status { margin: 0; font-size: 18px; }
+.duell-merkmale li { font-size: 15px; padding: 2px 10px; }
+.duell-merkmale:empty { display: none; }
+.duell-beenden { font-size: 16px; min-height: 48px; padding: 0 14px; }
+.zeitbalken { height: 10px; border-radius: 5px; background: rgba(11, 49, 85, 0.15); overflow: hidden; }
+.zeitbalken span { display: block; height: 100%; width: 100%; background: var(--navy); transform-origin: left; }
+.zeitbalken.laeuft span { animation: zeit var(--zeit, 15s) linear forwards; }
+@keyframes zeit { to { transform: scaleX(0); } }
+
+.duell-ende {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 47, 69, 0.6);
+  z-index: 5;
+}
+.duell-ende-halb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+.duell-ende-halb.oben { transform: rotate(180deg); }
+.duell-ende-text {
+  margin: 0;
+  background: var(--weiss);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  max-width: 640px;
+}
+
 /* ---------- Overlays ---------- */
 .overlay {
   position: fixed;

@@ -22,6 +22,7 @@
   <link rel="modulepreload" href="js/dialog.js?v=1">
   <link rel="modulepreload" href="js/intro.js?v=1">
   <link rel="modulepreload" href="js/einfuehrung.js?v=1">
+  <link rel="modulepreload" href="js/duell.js?v=1">
   <script type="module" src="js/main.js?v=1"></script>
 </head>
 <body data-screen="start">
@@ -75,6 +76,7 @@
         <div class="vor-knoepfe">
           <button type="button" class="btn btn-ghost btn-gross" data-action="ueben"><span data-i18n="btn.ueben">So geht’s – üben</span></button>
           <button type="button" class="btn btn-primary btn-gross" data-action="los"><span data-i18n="btn.los">Los geht’s!</span></button>
+          <button type="button" class="btn btn-ghost btn-gross" data-action="duell"><span data-i18n="btn.duell">Duell zu zweit</span></button>
         </div>
       </div>
     </section>
@@ -113,6 +115,48 @@
           <button type="button" class="btn btn-ghost" data-action="tipp"><span data-i18n="btn.tipp">Tipp</span></button>
           <button type="button" class="btn btn-ghost" data-action="fertig" hidden><span data-i18n="btn.fertig">Fertig</span></button>
           <button type="button" class="btn btn-ghost" data-action="neu"><span data-i18n="btn.neu">Neues Spiel</span></button>
+        </div>
+      </div>
+    </section>
+    <!-- Duell im Tischmodus: iPad liegt flach zwischen zwei Kindern -->
+    <section id="screen-duell" class="screen screen-duell" hidden>
+      <div class="duell-leiste oben" data-seite="oben">
+        <button type="button" class="btn trio-knopf" data-action="trio"><span data-i18n="duell.trio">Trio!</span></button>
+        <div class="duell-info">
+          <p class="duell-punkte"></p>
+          <p class="duell-status" aria-live="polite"></p>
+          <ul class="rm-merkmale duell-merkmale"></ul>
+          <div class="zeitbalken" hidden><span></span></div>
+        </div>
+        <button type="button" class="btn btn-ghost duell-beenden" data-action="beenden"><span data-i18n="duell.beenden">Beenden</span></button>
+      </div>
+      <div class="tisch-platz">
+        <div class="tisch" role="group" data-i18n-aria="tisch.label"></div>
+      </div>
+      <div class="duell-leiste unten" data-seite="unten">
+        <button type="button" class="btn trio-knopf" data-action="trio"><span data-i18n="duell.trio">Trio!</span></button>
+        <div class="duell-info">
+          <p class="duell-punkte"></p>
+          <p class="duell-status" aria-live="polite"></p>
+          <ul class="rm-merkmale duell-merkmale"></ul>
+          <div class="zeitbalken" hidden><span></span></div>
+        </div>
+        <button type="button" class="btn btn-ghost duell-beenden" data-action="beenden"><span data-i18n="duell.beenden">Beenden</span></button>
+      </div>
+      <div class="duell-ende" hidden>
+        <div class="duell-ende-halb oben" data-seite="oben">
+          <p class="duell-ende-text"></p>
+          <div class="dialog-knoepfe">
+            <button type="button" class="btn btn-primary" data-action="nochmal"><span data-i18n="btn.nochmal">Nochmal spielen</span></button>
+            <button type="button" class="btn btn-ghost" data-action="zumStart"><span data-i18n="btn.zumStart">Zum Start</span></button>
+          </div>
+        </div>
+        <div class="duell-ende-halb unten" data-seite="unten">
+          <p class="duell-ende-text"></p>
+          <div class="dialog-knoepfe">
+            <button type="button" class="btn btn-primary" data-action="nochmal"><span data-i18n="btn.nochmal">Nochmal spielen</span></button>
+            <button type="button" class="btn btn-ghost" data-action="zumStart"><span data-i18n="btn.zumStart">Zum Start</span></button>
+          </div>
         </div>
       </div>
     </section>

@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { beispielTrio, beispielKeinTrio, ergaenzeAufgabe, findeAufgabe } from '../js/einfuehrung.js?v=1';
 import { istTrio, merkmalStatus, gibtEsTrio, schluessel, zufall } from '../js/trio.js?v=1';
 
-const verschieden = (karten) => new Set(karten.map(schluessel)).size === karten.length;
+// gültige Karten (jeder Wert 0, 1 oder 2) und keine doppelten
+const verschieden = (karten) => karten.every((k) => k.every((v) => v === 0 || v === 1 || v === 2))
+  && new Set(karten.map(schluessel)).size === karten.length;
 
 test('A: Beispiel-Trio ist ein Trio mit „gleich“ und „verschieden“', () => {
   const rnd = zufall(1);
@@ -46,4 +48,11 @@ test('C: Tisch mit 6 verschiedenen Karten und mindestens einem Trio', () => {
     assert.ok(verschieden(t));
     assert.ok(gibtEsTrio(t));
   }
+});
+
+test('Duell: Ende-Text je Seite (Sieg, Niederlage, Unentschieden)', async () => {
+  const { endeSchluessel } = await import('../js/duell.js?v=1');
+  assert.equal(endeSchluessel({ oben: 5, unten: 3 }, 'oben'), 'duell.sieg');
+  assert.equal(endeSchluessel({ oben: 5, unten: 3 }, 'unten'), 'duell.niederlage');
+  assert.equal(endeSchluessel({ oben: 4, unten: 4 }, 'unten'), 'duell.unentschieden');
 });
