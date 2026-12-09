@@ -100,7 +100,7 @@ img { -webkit-user-drag: none; }
 
 .icon { width: 22px; height: 22px; }
 .btn-primary { background: var(--navy); color: var(--weiss); }
-.btn:focus-visible, .tile:focus-visible, .karte:focus-visible { outline: 4px solid #ffb703; outline-offset: 3px; }
+.btn:focus-visible, .tile:focus-visible, .karte:focus-visible { outline: 4px solid var(--akzent); outline-offset: 3px; }
 
 main { flex: 1; min-height: 0; display: flex; }
 .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -236,8 +236,8 @@ html:has(body.doc-page) { overflow: auto; height: auto; }
   border: 2px solid rgba(11, 49, 85, 0.3);
   background: var(--weiss);
 }
-.rm-merkmale li.ok { border-color: #1f7a4d; background: #e3f4ea; }
-.rm-merkmale li.nein { border-color: #b3261e; background: #fde7e5; }
+.rm-merkmale li.ok { border-color: var(--ok); background: var(--ok-hell); }
+.rm-merkmale li.nein { border-color: var(--nein); background: var(--nein-hell); }
 .rm-merkmale .zeichen { font-weight: 700; margin-left: 4px; }
 
 .spielleiste { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -325,8 +325,8 @@ html:has(body.doc-page) { overflow: auto; height: auto; }
 .intro-frage:empty, .intro-rm:empty { display: none; }
 .intro-antworten { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .intro-antworten .btn { background: var(--weiss); border-color: var(--navy); }
-.intro-antworten .btn.falsch { background: #fde7e5; border-color: #b3261e; }
-.intro-antworten .btn.richtig { background: #e3f4ea; border-color: #1f7a4d; }
+.intro-antworten .btn.falsch { background: var(--nein-hell); border-color: var(--nein); }
+.intro-antworten .btn.richtig { background: var(--ok-hell); border-color: var(--ok); }
 .intro-rm { margin: 0; font-size: 20px; }
 .intro-merkmale { justify-content: center; }
 .intro-leiste { min-height: 64px; display: flex; justify-content: center; }
@@ -352,7 +352,7 @@ body[data-screen="duell"] .topbar { display: none; }
   font-weight: 700;
   min-height: 76px;
   min-width: 150px;
-  background: #ffb703;
+  background: var(--akzent);
   border: 3px solid var(--navy);
   box-shadow: 0 4px 0 var(--navy);
 }
@@ -429,6 +429,12 @@ body[data-screen="duell"] .topbar { display: none; }
   --hg-sand: #f5d78e;
   --hg-tuerkis: #6bb8d0;
   --karte-rand: #0b3155;
+  /* Rückmeldung: nie nur über Farbe – immer zusammen mit ✓ / ✗ */
+  --ok: #1f7a4d;
+  --ok-hell: #e3f4ea;
+  --nein: #b3261e;
+  --nein-hell: #fde7e5;
+  --akzent: #ffb703;   /* Fokusring, Trio!-Knopf */
 }
 
 .karte {
@@ -485,13 +491,13 @@ body[data-screen="duell"] .topbar { display: none; }
   text-align: center;
 }
 .karte.tipp { outline: 5px dashed var(--navy); outline-offset: 5px; animation: tipp 1.2s ease-in-out infinite; }
-.karte.richtig { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px #1f7a4d; transform: scale(1.05); }
-.karte.falsch { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px #b3261e; animation: wackeln 0.4s ease; }
-.karte.richtig::after { content: '✓'; background: #1f7a4d; }
-.karte.falsch::after { content: '✗'; background: #b3261e; }
+.karte.richtig { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--ok); transform: scale(1.05); }
+.karte.falsch { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--nein); animation: wackeln 0.4s ease; }
+.karte.richtig::after { content: '✓'; background: var(--ok); }
+.karte.falsch::after { content: '✗'; background: var(--nein); }
 .karte.neu { animation: einblenden 0.35s ease; }
 /* nach einem Fehlversuch: die drei Karten bleiben gestrichelt markiert, bis wieder getippt wird */
-.karte.war-falsch { outline: 4px dashed #b3261e; outline-offset: 4px; }
+.karte.war-falsch { outline: 4px dashed var(--nein); outline-offset: 4px; }
 @keyframes tipp { 50% { transform: scale(1.04); } }
 @keyframes wackeln { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes einblenden { from { opacity: 0; transform: scale(0.85); } }
