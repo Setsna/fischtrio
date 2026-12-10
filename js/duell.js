@@ -1,11 +1,11 @@
 // Fischtrio – Duell im Tischmodus. Zwei Kinder gegenüber, jede Seite hat einen „Trio!“-Knopf.
 // Regeln (Entscheidung Ingo 10.12.2026): wer drückt, hat 15 s für drei Karten; richtig = 1 Punkt;
 // falsch oder Zeit vorbei = kein Minuspunkt, aber 3 s Pause für diese Seite. Am Ende gibt es einen Sieger.
-import { t, onLangChange } from './i18n.js?v=2';
-import { Partie } from './partie.js?v=2';
-import { merkmalStatus, istTrio, MERKMALE, schluessel } from './trio.js?v=2';
-import { karteElement } from './karte.js?v=2';
-import { bestesRaster } from './layout.js?v=2';
+import { t, onLangChange } from './i18n.js?v=3';
+import { Partie } from './partie.js?v=3';
+import { merkmalStatus, istTrio, MERKMALE, schluessel } from './trio.js?v=3';
+import { karteElement } from './karte.js?v=3';
+import { bestesRaster } from './layout.js?v=3';
 
 export const ZEIT_WAEHLEN = 15000; // ms
 export const ZEIT_PAUSE = 3000;    // ms

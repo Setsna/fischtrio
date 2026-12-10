@@ -4,7 +4,7 @@
 // B „Ergänze das Trio“: zwei Karten + drei Karten zur Wahl, genau eine passt.
 // C „Finde ein Trio“: kleiner Tisch mit mindestens einem Trio.
 
-import { stapel, merkmalStatus, fehlendeKarte, mischen, gibtEsTrio, schluessel } from './trio.js?v=2';
+import { stapel, merkmalStatus, fehlendeKarte, mischen, gibtEsTrio, schluessel } from './trio.js?v=3';
 
 const gleicheKarte = (a, b) => schluessel(a) === schluessel(b);
 

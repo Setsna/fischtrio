@@ -469,16 +469,19 @@ body[data-screen="duell"] .topbar { display: none; }
 
 /* Zustände im Spiel */
 .karte { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+/* Alle Markierungen liegen INNERHALB der Karte (inset bzw. negativer outline-offset):
+   so überdecken markierte Nachbarkarten sich nie, egal wie klein der Abstand ist. */
 .karte.gewaehlt {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--navy), 0 10px 0 rgba(11, 49, 85, 0.35);
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 4px var(--navy), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--navy),
+    0 7px 0 rgba(11, 49, 85, 0.35);
 }
-/* Häkchen oben rechts: Auswahl auch ohne Farbe erkennbar */
+/* Häkchen oben rechts in der Karte: Auswahl auch ohne Farbe erkennbar */
 .karte.gewaehlt::after {
   content: '✓';
   position: absolute;
-  top: -12px;
-  right: -12px;
+  top: 14px;
+  right: 14px;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -490,16 +493,16 @@ body[data-screen="duell"] .topbar { display: none; }
   line-height: 28px;
   text-align: center;
 }
-.karte.tipp { outline: 5px dashed var(--navy); outline-offset: 5px; animation: tipp 1.2s ease-in-out infinite; }
-.karte.richtig { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--ok); transform: scale(1.05); }
-.karte.falsch { box-shadow: 0 0 0 4px var(--weiss), 0 0 0 10px var(--nein); animation: wackeln 0.4s ease; }
+.karte.tipp { outline: 5px dashed var(--navy); outline-offset: -14px; animation: tipp 1.2s ease-in-out infinite; }
+.karte.richtig { box-shadow: inset 0 0 0 4px var(--ok), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--ok); }
+.karte.falsch { box-shadow: inset 0 0 0 4px var(--nein), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--nein); animation: wackeln 0.4s ease; }
 .karte.richtig::after { content: '✓'; background: var(--ok); }
 .karte.falsch::after { content: '✗'; background: var(--nein); }
 .karte.neu { animation: einblenden 0.35s ease; }
 /* nach einem Fehlversuch: die drei Karten bleiben gestrichelt markiert, bis wieder getippt wird */
-.karte.war-falsch { outline: 4px dashed var(--nein); outline-offset: 4px; }
-@keyframes tipp { 50% { transform: scale(1.04); } }
-@keyframes wackeln { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.karte.war-falsch { outline: 4px dashed var(--nein); outline-offset: -12px; }
+@keyframes tipp { 50% { transform: scale(1.02); } }
+@keyframes wackeln { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes einblenden { from { opacity: 0; transform: scale(0.85); } }
 @media (prefers-reduced-motion: reduce) {
   .karte, .karte.tipp, .karte.falsch, .karte.neu { animation: none; transition: none; }
