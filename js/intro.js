@@ -1,10 +1,10 @@
 // Fischtrio – geführte Einführung: A „Schau genau hin“, B „Ergänze das Trio“, C „Finde ein Trio“.
-import { t, onLangChange } from './i18n.js?v=1';
-import { STUFEN } from './partie.js?v=1';
-import { merkmalStatus, istTrio, MERKMALE } from './trio.js?v=1';
-import { karteElement } from './karte.js?v=1';
-import { bestesRaster } from './layout.js?v=1';
-import { beispielTrio, beispielKeinTrio, ergaenzeAufgabe, findeAufgabe } from './einfuehrung.js?v=1';
+import { t, onLangChange } from './i18n.js?v=2';
+import { STUFEN } from './partie.js?v=2';
+import { merkmalStatus, istTrio, MERKMALE } from './trio.js?v=2';
+import { karteElement } from './karte.js?v=2';
+import { bestesRaster } from './layout.js?v=2';
+import { beispielTrio, beispielKeinTrio, ergaenzeAufgabe, findeAufgabe } from './einfuehrung.js?v=2';
 
 const STATUS = ['gleich', 'verschieden', 'zweiGleich'];
 
@@ -129,7 +129,7 @@ export class Einfuehrung {
     this.chips = MERKMALE.slice(0, this.k).map((_, i) => (i < this.antworten.length ? status[i] : null));
     const antw = this.q('.intro-antworten');
     if (this.merkmal < this.k) {
-      this.q('.intro-frage').textContent = t('intro.a.frage', { merkmal: t(`merkmal.${MERKMALE[this.merkmal]}`) });
+      this.q('.intro-frage').textContent = t(`intro.a.frage.${MERKMALE[this.merkmal]}`);
       antw.replaceChildren(...STATUS.map((st) => this.antwortKnopf(t(`status.${st}`), st, () => this.antwortA(st))));
     } else {
       this.q('.intro-frage').textContent = t('intro.a.trioFrage');
@@ -169,7 +169,9 @@ export class Einfuehrung {
     this.falscheAntwort = null;
     this.geloest = true;
     this.loesung = wert;
-    this.rm = t(trio ? 'intro.a.trioJa' : 'intro.a.trioNein');
+    // Kein Trio: genau ein Merkmal ist „zwei gleich, eins anders“ (beispielKeinTrio) – das wird genannt.
+    const m = merkmalStatus(...this.aufgabe.karten).indexOf('zweiGleich');
+    this.rm = trio ? t('intro.a.trioJa') : t('intro.a.trioNein', { bei: t(`intro.a.bei.${MERKMALE[m]}`) });
     this.zeichnen();
   }
 

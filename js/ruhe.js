@@ -1,9 +1,9 @@
 // Fischtrio – Ruhe-Modus: ohne Uhr, Begründung nach jedem Versuch, Tipp in zwei Stufen.
-import { t, onLangChange } from './i18n.js?v=1';
-import { Partie } from './partie.js?v=1';
-import { merkmalStatus, istTrio, MERKMALE, schluessel } from './trio.js?v=1';
-import { karteElement } from './karte.js?v=1';
-import { bestesRaster } from './layout.js?v=1';
+import { t, onLangChange } from './i18n.js?v=2';
+import { Partie } from './partie.js?v=2';
+import { merkmalStatus, istTrio, MERKMALE, schluessel } from './trio.js?v=2';
+import { karteElement } from './karte.js?v=2';
+import { bestesRaster } from './layout.js?v=2';
 
 const PAUSE_TRIO = 900;    // ms: Trio leuchtet, dann wird nachgelegt
 const PAUSE_FALSCH = 1100; // ms: falsche Auswahl wackelt, dann wird sie gelöst
