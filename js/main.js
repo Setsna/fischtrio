@@ -1,11 +1,11 @@
 // Fischtrio – Start und Navigation. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
-import { initLang, applyStatic, toggleLang, onLangChange, t } from './i18n.js?v=4';
-import { RuheModus } from './ruhe.js?v=4';
-import { frage } from './dialog.js?v=4';
-import { Einfuehrung } from './intro.js?v=4';
-import { STUFEN } from './partie.js?v=4';
-import { MERKMALE } from './trio.js?v=4';
-import { DuellModus } from './duell.js?v=4';
+import { initLang, applyStatic, toggleLang, onLangChange, t } from './i18n.js?v=5';
+import { RuheModus } from './ruhe.js?v=5';
+import { frage } from './dialog.js?v=5';
+import { Einfuehrung } from './intro.js?v=5';
+import { STUFEN } from './partie.js?v=5';
+import { MERKMALE } from './trio.js?v=5';
+import { DuellModus } from './duell.js?v=5';
 
 initLang();
 applyStatic();
@@ -24,7 +24,22 @@ const ende = document.getElementById('ende');
 let aktuell = 'start';
 let stufe = 1;
 
+// Vollbild nur im Duell. Browser erlauben es nur nach einem Antippen, darum beim Knopf „Duell“.
+// Fehlt die Funktion (z. B. iPhone) oder lehnt der Browser ab, läuft das Duell normal weiter.
+function vollbildAn() {
+  const el = document.documentElement;
+  const an = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!an || document.fullscreenElement || document.webkitFullscreenElement) return;
+  try { const r = an.call(el); if (r && r.catch) r.catch(() => {}); } catch { /* egal */ }
+}
+function vollbildAus() {
+  if (!(document.fullscreenElement || document.webkitFullscreenElement)) return;
+  const aus = document.exitFullscreen || document.webkitExitFullscreen;
+  try { const r = aus.call(document); if (r && r.catch) r.catch(() => {}); } catch { /* egal */ }
+}
+
 function zeige(name) {
+  if (name !== 'duell') vollbildAus();
   aktuell = name;
   for (const [n, el] of Object.entries(screens)) el.hidden = n !== name;
   document.body.dataset.screen = name;
@@ -69,6 +84,7 @@ screens.vor.querySelector('[data-action="los"]').addEventListener('click', () =>
 
 const duell = new DuellModus(screens.duell, { onBeenden: () => zeige('start'), frage });
 screens.vor.querySelector('[data-action="duell"]').addEventListener('click', () => {
+  vollbildAn();
   zeige('duell');
   duell.start(stufe);
 });
