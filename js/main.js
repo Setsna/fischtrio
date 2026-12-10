@@ -1,11 +1,11 @@
 // Fischtrio – Start und Navigation. Kein Speichern: Zustand nur in Variablen, Neuladen = neue Partie.
-import { initLang, applyStatic, toggleLang, onLangChange, t } from './i18n.js?v=3';
-import { RuheModus } from './ruhe.js?v=3';
-import { frage } from './dialog.js?v=3';
-import { Einfuehrung } from './intro.js?v=3';
-import { STUFEN } from './partie.js?v=3';
-import { MERKMALE } from './trio.js?v=3';
-import { DuellModus } from './duell.js?v=3';
+import { initLang, applyStatic, toggleLang, onLangChange, t } from './i18n.js?v=4';
+import { RuheModus } from './ruhe.js?v=4';
+import { frage } from './dialog.js?v=4';
+import { Einfuehrung } from './intro.js?v=4';
+import { STUFEN } from './partie.js?v=4';
+import { MERKMALE } from './trio.js?v=4';
+import { DuellModus } from './duell.js?v=4';
 
 initLang();
 applyStatic();

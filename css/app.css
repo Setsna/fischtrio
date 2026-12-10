@@ -429,6 +429,7 @@ body[data-screen="duell"] .topbar { display: none; }
   --hg-sand: #f5d78e;
   --hg-tuerkis: #6bb8d0;
   --karte-rand: #0b3155;
+  --rand-aussen: 0 0 0 4px var(--weiss);
   /* Rückmeldung: nie nur über Farbe – immer zusammen mit ✓ / ✗ */
   --ok: #1f7a4d;
   --ok-hell: #e3f4ea;
@@ -445,7 +446,8 @@ body[data-screen="duell"] .topbar { display: none; }
   border: 3px solid var(--karte-rand);
   border-radius: 14%;
   background: var(--hg-weiss);
-  box-shadow: 0 3px 0 rgba(11, 49, 85, 0.35);
+  /* weißer Außenrand wie bei einer Spielkarte: hebt jede Karte vom blauen Wasser ab (4 px < halber Abstand) */
+  box-shadow: var(--rand-aussen), 0 5px 0 rgba(11, 49, 85, 0.35);
   cursor: pointer;
   font: inherit;
 }
@@ -474,7 +476,7 @@ body[data-screen="duell"] .topbar { display: none; }
 .karte.gewaehlt {
   transform: translateY(-4px);
   box-shadow: inset 0 0 0 4px var(--navy), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--navy),
-    0 7px 0 rgba(11, 49, 85, 0.35);
+    var(--rand-aussen), 0 9px 0 rgba(11, 49, 85, 0.35);
 }
 /* Häkchen oben rechts in der Karte: Auswahl auch ohne Farbe erkennbar */
 .karte.gewaehlt::after {
@@ -494,8 +496,8 @@ body[data-screen="duell"] .topbar { display: none; }
   text-align: center;
 }
 .karte.tipp { outline: 5px dashed var(--navy); outline-offset: -14px; animation: tipp 1.2s ease-in-out infinite; }
-.karte.richtig { box-shadow: inset 0 0 0 4px var(--ok), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--ok); }
-.karte.falsch { box-shadow: inset 0 0 0 4px var(--nein), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--nein); animation: wackeln 0.4s ease; }
+.karte.richtig { box-shadow: inset 0 0 0 4px var(--ok), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--ok), var(--rand-aussen); }
+.karte.falsch { box-shadow: inset 0 0 0 4px var(--nein), inset 0 0 0 8px var(--weiss), inset 0 0 0 11px var(--nein), var(--rand-aussen); animation: wackeln 0.4s ease; }
 .karte.richtig::after { content: '✓'; background: var(--ok); }
 .karte.falsch::after { content: '✗'; background: var(--nein); }
 .karte.neu { animation: einblenden 0.35s ease; }
