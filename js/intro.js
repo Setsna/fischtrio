@@ -1,10 +1,10 @@
 // Fischtrio – geführte Einführung: A „Schau genau hin“, B „Ergänze das Trio“, C „Finde ein Trio“.
-import { t, onLangChange } from './i18n.js?v=5';
-import { STUFEN } from './partie.js?v=5';
-import { merkmalStatus, istTrio, MERKMALE } from './trio.js?v=5';
-import { karteElement } from './karte.js?v=5';
-import { bestesRaster } from './layout.js?v=5';
-import { beispielTrio, beispielKeinTrio, ergaenzeAufgabe, findeAufgabe } from './einfuehrung.js?v=5';
+import { t, onLangChange } from './i18n.js?v=6';
+import { STUFEN } from './partie.js?v=6';
+import { merkmalStatus, istTrio, MERKMALE } from './trio.js?v=6';
+import { karteElement } from './karte.js?v=6';
+import { bestesRaster } from './layout.js?v=6';
+import { beispielTrio, beispielKeinTrio, ergaenzeAufgabe, findeAufgabe } from './einfuehrung.js?v=6';
 
 const STATUS = ['gleich', 'verschieden', 'zweiGleich'];
 

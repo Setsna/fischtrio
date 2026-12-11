@@ -13,6 +13,7 @@ Alle fremden Dateien liegen lokal im Repository. Die App lädt nichts von fremde
 - **KI-generiert** mit ChatGPT (Bildgenerierung, OpenAI) am 10.12.2026 im Konto des Projektinhabers. Bildaufträge: eigene Texte (Stil „flat sticker“, Farben #E2382C / #F7C518 / #1F4FA3, Umriss #0B3155).
 - Rechte: Laut OpenAI Terms of Use (Stand „Effective: January 1, 2026“, Abschnitt „Ownership of content“): „you … own the Output“; OpenAI überträgt alle eigenen Rechte am Output an den Nutzer. Die Bedingungen verlangen, KI-Bilder nicht als von Menschen gemacht auszugeben → Hinweis „mit KI erzeugt“ auf der Infoseite (Etappe 6).
 - Nachbearbeitung: Schleier außerhalb des Umrisses entfernt, zugeschnitten, auf 360 × 360 px verkleinert (`tools/bilder_aufbereiten.py`). Originale liegen außerhalb des Repos in `Dateien/Originale/bilder-chatgpt/`.
+- App-Symbole `app-180.png`, `app-192.png`, `app-512.png` (11.12.2026): der rote Fisch aus `fisch-rot.png` auf einem selbst erzeugten Farbverlauf (`tools/app_symbol.py`).
 
 ## Eigener Code
 

@@ -1,7 +1,7 @@
 // Fischtrio – Ablauf einer Partie (ohne DOM, mit node --test geprüft).
 // Tisch, Nachlegen, Trio entfernen, Tipp, Ende. Nichts wird gespeichert.
 
-import { stapel, mischen, istTrio, merkmalStatus, findeTrio, gibtEsTrio } from './trio.js?v=5';
+import { stapel, mischen, istTrio, merkmalStatus, findeTrio, gibtEsTrio } from './trio.js?v=6';
 
 /** k = Anzahl Merkmale, tisch = Karten, die normalerweise offen liegen. */
 export const STUFEN = {

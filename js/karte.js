@@ -2,7 +2,7 @@
 // Karte = [tier, farbe, anzahl, hintergrund] mit Werten 0–2 (bei k < 4 fehlen hintere Merkmale:
 // Anzahl dann 1, Hintergrund dann weiß).
 
-import { karteLabel } from './i18n.js?v=5';
+import { karteLabel } from './i18n.js?v=6';
 
 export const TIERE = ['fisch', 'seestern', 'qualle'];
 export const FARBEN = ['rot', 'gelb', 'blau'];
